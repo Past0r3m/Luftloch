@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Michesa ❤️</title>
+<style>
+  :root {
+    --bg: #0f1a17;
+    --card: #16241f;
+    --accent: #3ecf8e;
+    --accent2: #4a9eda;
+    --text: #eef5f2;
+    --muted: #8fa8a0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0f1a17 0%, #101d26 100%);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .screen {
+    max-width: 480px;
+    width: 100%;
+    display: none;
+    text-align: center;
+    animation: fade .3s ease;
+  }
+  .screen.active { display: block; }
+  @keyframes fade { from {opacity:0; transform: translateY(8px);} to {opacity:1; transform: translateY(0);} }
+
+  h1 {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+  }
+  p.sub { color: var(--muted); margin-bottom: 26px; line-height: 1.5; }
+  .step { color: var(--muted); font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+
+  input.field {
+    width: 100%;
+    background: var(--card);
+    color: var(--text);
+    border: 2px solid #2e4038;
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 1em;
+    font-family: inherit;
+    margin-bottom: 14px;
+  }
+  input.field:focus { outline: none; border-color: var(--accent); }
+  input.field::placeholder { color: #5f776f; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+  .chip {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid #2e4038;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 0.9em;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--accent); }
+
+  button.primary, a.primary {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #0f1a17;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  button.primary:hover, a.primary:hover { opacity: 0.9; }
+  button.primary:disabled { opacity: .35; cursor: not-allowed; }
+
+  button.ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid #2e4038;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 0.9em;
+    cursor: pointer;
+    margin-top: 16px;
+  }
+  button.ghost:hover { color: var(--text); border-color: var(--accent); }
+
+  .result-card {
+    background: var(--card);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  .result-card h3 {
+    color: var(--accent2);
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 6px;
+  }
+  .result-card .val { font-size: 1.1em; font-weight: 600; margin-bottom: 18px; }
+  .result-card .val:last-child { margin-bottom: 0; }
+  .result-card ul { margin: 0; padding-left: 20px; line-height: 1.7; }
+
+  .fixed { border-left-color: var(--accent2); }
+  .lock { font-size: 0.8em; color: var(--muted); margin-top: 10px; }
+
+  .emoji { font-size: 2.5em; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+  <!-- 1: Intro -->
+  <div class="screen active" id="s-intro">
+    <div class="emoji">💚💙</div>
+    <h1>Unser Date</h1>
+    <p class="sub">Ich hab schon was geplant. Aber ein paar Dinge will ich vorher von dir wissen ❤️</p>
+    <button class="primary" onclick="show('s-food')">Los geht's</button>
+  </div>
+
+  <!-- 2: Essen -->
+  <div class="screen" id="s-food">
+    <div class="step">Frage 1 von 2</div>
+    <div class="emoji">🍽️</div>
+    <h1 style="font-size:1.4em;">Was würdest du gerne essen?</h1>
+    <p class="sub">Ich hab schon was ausgesucht – aber es interessiert mich trotzdem 😏</p>
+    <input class="field" id="food" placeholder="z. B. Sushi, Pasta, Burger …" oninput="check('food','btn-food')">
+    <div class="chips" id="food-chips"></div>
+    <button class="primary" id="btn-food" onclick="show('s-song')" disabled>Weiter</button>
+  </div>
+
+  <!-- 3: Song -->
+  <div class="screen" id="s-song">
+    <div class="step">Frage 2 von 2</div>
+    <div class="emoji">🎶</div>
+    <h1 style="font-size:1.4em;">Welchen Song willst du dann auf jeden Fall hören?</h1>
+    <p class="sub">Song + Interpret, ich sorg dafür, dass er läuft.</p>
+    <input class="field" id="song" placeholder="z. B. Perfect – Ed Sheeran" oninput="check('song','btn-song')">
+    <button class="primary" id="btn-song" onclick="show('s-fixed')" disabled>Weiter</button>
+    <br><button class="ghost" onclick="show('s-food')">Zurück</button>
+  </div>
+
+  <!-- 4: Nicht verhandelbar -->
+  <div class="screen" id="s-fixed">
+    <div class="emoji">🔒</div>
+    <h1 style="font-size:1.4em;">Nicht verhandelbar</h1>
+    <p class="sub">Das steht fest, daran kannst du nichts ändern 😌</p>
+    <div class="result-card fixed">
+      <ul>
+        <li>🚶‍♀️ Mach dich bereit für einen schönen Spaziergang</li>
+        <li>✨ Mach dich schön – so wie du es sowieso immer tust</li>
+      </ul>
+    </div>
+    <button class="primary" onclick="finish()">Abgemacht 🤝</button>
+    <br><button class="ghost" onclick="show('s-song')">Zurück</button>
+  </div>
+
+  <!-- 5: Ergebnis -->
+  <div class="screen" id="s-result">
+    <div class="emoji">🥰</div>
+    <h1>Perfekt!</h1>
+    <p class="sub">Das hab ich mir gemerkt:</p>
+    <div class="result-card">
+      <h3>🍽️ Dein Essenswunsch</h3>
+      <div class="val" id="r-food"></div>
+      <h3>🎶 Dein Song</h3>
+      <div class="val" id="r-song"></div>
+      <h3>🔒 Fest eingeplant</h3>
+      <div class="val">Schöner Spaziergang & du, schön wie immer</div>
+    </div>
+    <p class="sub" style="margin-bottom:14px;">Ich freu mich auf dich ❤️</p>
+    <a class="primary" id="whatsapp-btn" href="#" target="_blank" style="display:inline-block; text-decoration:none; margin-bottom:10px;">Aus dem Luftloch zu deinem Exemplar ❤️</a>
+    <br>
+    <button class="ghost" onclick="show('s-food')">Nochmal ändern</button>
+  </div>
+
+<script>
+  const WHATSAPP_NUMBER = "4917664363505";
+  const FOOD_IDEAS = ["🍣 Sushi", "🍝 Pasta", "🍕 Pizza", "🍔 Burger", "🥩 Steak", "🌮 Mexikanisch", "🍜 Asiatisch", "🤷‍♀️ Überrasch mich"];
+
+  const chips = document.getElementById('food-chips');
+  FOOD_IDEAS.forEach(f => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = f;
+    b.onclick = () => { document.getElementById('food').value = f; check('food', 'btn-food'); };
+    chips.appendChild(b);
+  });
+
+  function check(inputId, btnId) {
+    document.getElementById(btnId).disabled = !document.getElementById(inputId).value.trim();
+  }
+
+  function finish() {
+    const food = document.getElementById('food').value.trim();
+    const song = document.getElementById('song').value.trim();
+    document.getElementById('r-food').textContent = food;
+    document.getElementById('r-song').textContent = song;
+
+    const text = encodeURIComponent(
+      `Meine Antworten fürs Date 💚💙\n\n🍽️ Essen: ${food}\n🎶 Song: ${song}\n🔒 Spaziergang & schick machen: abgemacht 🤝`
+    );
+    document.getElementById('whatsapp-btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    show('s-result');
+  }
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>
